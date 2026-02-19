@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brawl Guide PRO Full</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+}
+
+.header {
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 1px 1px #000;
+}
+
+.container {
+    padding: 10px 15px;
+}
+
+.btn {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    padding: 15px;
+    border-radius: 15px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    color: white;
+}
+
+.rank { background: #ff4757; }
+.listBtn { background: #ffa502; }
+.tips { background: #2ed573; }
+.searchBtn { background: #3742fa; }
+
+.btn:hover { transform: scale(1.05); }
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 15px;
+    margin: 15px auto;
+    text-align: left;
+}
+
+input.search-box {
+    width: 90%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    margin: 10px auto;
+    font-size: 16px;
+}
+
+.scroll {
+    max-height: 350px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🔥 BRAWL GUIDE PRO 🔥</div>
+
+<div class="container">
+<button class="btn rank" onclick="showRank()">⚔ Ранговый бой</button>
+<button class="btn listBtn" onclick="showBrawlers()">🏆 Все бойцы</button>
+<button class="btn tips" onclick="showTips()">💎 Советы</button>
+<button class="btn searchBtn" onclick="showSearch()">🔍 Поиск</button>
+
+<div id="content" class="card">Выберите раздел 👆</div>
+</div>
+
+<script>
+// ==== База данных бойцов ====
+const brawlers = [
+{"name":"Shelly","role":"Damage","gadget":"Clay Pigeons","super":"Wide blast","tactic":"Используй супер для контроля пространства и уничтожения врагов на близкой дистанции. Держись за укрытиями и прыгай в бой по нужде."},
+{"name":"Colt","role":"Damage","gadget":"Speedloader","super":"Bullet Barrage","tactic":"Оставайся на расстоянии, используй супер для пробивания стен и нанесения урона по линиям врагов."},
+{"name":"Bull","role":"Tank","gadget":"T-Bone Injector","super":"Bull Charge","tactic":"Атакуй агрессивно в ближнем бою, заряжай супер для пробивания баррикад и контроля зоны."},
+{"name":"Nita","role":"Support","gadget":"Bear Paws","super":"Summon Bruce","tactic":"Вызывай медведя для давления на врагов и контроля объектов. Используй гаджет, чтобы обездвиживать цели."},
+{"name":"Jessie","role":"Support","gadget":"Spark Plug","super":"Scrappy Turret","tactic":"Ставь турель в стратегических точках, чтобы контролировать область и отвлекать врагов."},
+{"name":"Brock","role":"Damage","gadget":"Rocket Laces","super":"Rocket Rain","tactic":"Используй дальность, избегая прямых столкновений. Супер хорошо разрушает препятствия и наносит урон в зоне."},
+{"name":"Pam","role":"Support","gadget":"Mama’s Squeeze","super":"Healing Turret","tactic":"Поддерживай команду с помощью турели, лечи союзников и удерживай объекты."},
+{"name":"Frank","role":"Tank","gadget":"Active Noise Cancelling","super":"Hammer Smash","tactic":"Ломай укрытия и контролируй зоны, используя супер в нужный момент для оглушения врагов."},
+{"name":"Piper","role":"Damage","gadget":"Auto Aimer","super":"Shell Game","tactic":"Держись на дальнем плане, используй супер для отступления и нанесения большого урона."},
+{"name":"Gene","role":"Support","gadget":"Spirit Slap","super":"Magic Hand","tactic":"Тяни ключевых врагов к себе и координируй атаку с союзниками для лёгких киллов."}
+];
+
+// ===== Функции отображения =====
+function showRank() {
+ document.getElementById("content").innerHTML =
+  "<b>Ранговый бой:</b><br><br>" +
+  "• Балансируй роли в команде<br>" +
+  "• Контрпики + карты + позиции<br>" +
+  "• Координируй ульты и контроль зоны<br><br>Советы: адаптируйся под мапу и режим.";
+}
+
+function showTips() {
+ document.getElementById("content").innerHTML =
+  "<b>Общие советы:</b><br><br>" +
+  "• Не пушь выше своих трофеев без команды<br>" +
+  "• Контролируй bushes и супера врагов<br>" +
+  "• Не стоять на месте — постоянно двигайся";
+}
+
+function showBrawlers() {
+ let html = "<b>Все бойцы:</b><div class='scroll'>";
+ brawlers.forEach(b => {
+   html += `<div class='card'>
+   <b>${b.name} (${b.role})</b><br>
+   Гаджет: ${b.gadget}<br>
+   Супер: ${b.super}<br>
+   Тактика: ${b.tactic}<br>
+   </div>`;
+ });
+ html += "</div>";
+ document.getElementById("content").innerHTML = html;
+}
+
+function showSearch() {
+ let html =
+  `<b>Поиск бойца:</b><br>` +
+  `<input type="text" class="search-box" placeholder="Введите имя..." oninput="searchBrawler(this.value)">` +
+  `<div id="searchResults" class="scroll"></div>`;
+ document.getElementById("content").innerHTML = html;
+}
+
+function searchBrawler(query) {
+ const results = brawlers.filter(b => b.name.toLowerCase().includes(query.toLowerCase()));
+ let html = "";
+ if (results.length === 0) html = "Ничего не найдено.";
+ results.forEach(b => {
+   html += `<div class='card'>
+   <b>${b.name} (${b.role})</b><br>
+   Гаджет: ${b.gadget}<br>
+   Супер: ${b.super}<br>
+   Тактика: ${b.tactic}<br>
+   </div>`;
+ });
+ document.getElementById("searchResults").innerHTML = html;
+}
+
+// Telegram WebApp init
+Telegram.WebApp.ready();
+Telegram.WebApp.expand();
+</script>
+
+</body>
+</html>
